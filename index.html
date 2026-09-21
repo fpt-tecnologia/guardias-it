@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Rol de guardias del equipo de IT de Planet Fitness Mexico.">
+<style>html{color-scheme:light dark}[hidden]{display:none!important}</style>
+<title>Guardias IT Planet Fitness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --papel:#F1F0F5; --superficie:#FFFFFF; --superficie-2:#FAF9FC; --superficie-3:#F5F3F9;
+  --borde:#E3E0EC; --borde-fuerte:#CBC6DA;
+  --tinta:#16141D; --tinta-2:#5A5568; --tinta-3:#8A849B;
+  --acento:#5D2E8C; --acento-tinta:#4A2270; --acento-suave:#EFE8F8;
+  --festivo:#B32F26; --festivo-suave:#FBE7E4;
+  --ausente:#7B3AA8; --ausente-suave:#F1E6FA;
+  --p-oscar:#3B7A3B;  --p-oscar-bg:#E2F0DE;
+  --p-diego:#8F6208;  --p-diego-bg:#F9EAC6;
+  --p-jesus:#1D6BA4;  --p-jesus-bg:#D9E8F6;
+  --p-javier:#AE5116; --p-javier-bg:#FADFCA;
+  --sombra:0 1px 2px rgba(22,20,29,.05), 0 8px 24px -16px rgba(22,20,29,.25);
+  --r:10px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --papel:#111017; --superficie:#1A1823; --superficie-2:#211E2B; --superficie-3:#262232;
+    --borde:#2E2A3A; --borde-fuerte:#453F58;
+    --tinta:#ECE9F3; --tinta-2:#A7A1B7; --tinta-3:#7B7490;
+    --acento:#C3A4F2; --acento-tinta:#D6C1F8; --acento-suave:#2A2138;
+    --festivo:#F08A80; --festivo-suave:#361D1B;
+    --ausente:#C79BE8; --ausente-suave:#2B1B3B;
+    --p-oscar:#93CE8E;  --p-oscar-bg:#1F2C1D;
+    --p-diego:#E4B44C;  --p-diego-bg:#312712;
+    --p-jesus:#7FBCE4;  --p-jesus-bg:#16283A;
+    --p-javier:#E79663; --p-javier-bg:#332011;
+    --sombra:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -18px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --papel:#111017; --superficie:#1A1823; --superficie-2:#211E2B; --superficie-3:#262232;
+  --borde:#2E2A3A; --borde-fuerte:#453F58;
+  --tinta:#ECE9F3; --tinta-2:#A7A1B7; --tinta-3:#7B7490;
+  --acento:#C3A4F2; --acento-tinta:#D6C1F8; --acento-suave:#2A2138;
+  --festivo:#F08A80; --festivo-suave:#361D1B;
+  --ausente:#C79BE8; --ausente-suave:#2B1B3B;
+  --p-oscar:#93CE8E;  --p-oscar-bg:#1F2C1D;
+  --p-diego:#E4B44C;  --p-diego-bg:#312712;
+  --p-jesus:#7FBCE4;  --p-jesus-bg:#16283A;
+  --p-javier:#E79663; --p-javier-bg:#332011;
+  --sombra:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -18px rgba(0,0,0,.8);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--papel); color:var(--tinta);
+  font-family:"Karla",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased;
+}
+.marco{max-width:1160px; margin:0 auto; padding:20px 18px 56px; display:flex; flex-direction:column; gap:18px}
+h1,h2,h3{margin:0; font-family:"Archivo",system-ui,sans-serif; text-wrap:balance}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace; font-variant-numeric:tabular-nums}
+
+/* ---------- cabecera ---------- */
+.cabecera{display:flex; align-items:flex-end; justify-content:space-between; gap:16px;
+  flex-wrap:wrap; padding-bottom:14px; border-bottom:3px solid var(--tinta)}
+.marca{display:flex; flex-direction:column; gap:2px}
+.marca h1{font-size:clamp(26px,5vw,38px); font-weight:800; letter-spacing:-.02em; line-height:1}
+.marca .org{font-family:"Archivo",sans-serif; font-weight:700; font-size:12px; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--acento)}
+.sello{text-align:right; font-size:12px; color:var(--tinta-3); line-height:1.45}
+.sello b{display:block; font-size:13px; color:var(--tinta-2); font-weight:600}
+
+/* ---------- hoy ---------- */
+.hoy{background:var(--superficie); border:1px solid var(--borde); border-radius:var(--r);
+  box-shadow:var(--sombra); overflow:hidden}
+.hoy-cuerpo{display:flex; gap:22px; align-items:center; padding:20px 22px; flex-wrap:wrap}
+.hoy-fecha{display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-width:88px; padding:10px 14px; border-radius:8px; background:var(--superficie-3);
+  border:1px solid var(--borde)}
+.hoy-fecha .dia{font-size:38px; font-weight:600; line-height:1; letter-spacing:-.03em}
+.hoy-fecha .mes{font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--tinta-3); margin-top:4px}
+.hoy-texto{flex:1 1 260px; min-width:0}
+.hoy-texto .rotulo{font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+  font-family:"Archivo",sans-serif; font-weight:700; color:var(--tinta-3)}
+.hoy-linea{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.volver-hoy{border:1px solid var(--borde-fuerte); background:var(--superficie-3); color:var(--tinta-2);
+  border-radius:999px; padding:2px 11px; font-family:"Archivo",sans-serif; font-size:11px;
+  font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer}
+.volver-hoy:hover{color:var(--tinta); border-color:var(--tinta-3)}
+.hoy-nombre{display:flex; align-items:center; gap:12px; margin-top:4px}
+.hoy-nombre h2{font-size:clamp(30px,6vw,46px); font-weight:800; letter-spacing:-.025em; line-height:1.05}
+.punto{width:16px; height:16px; border-radius:50%; flex:none}
+.hoy-detalle{margin-top:8px; color:var(--tinta-2); font-size:15px}
+.hoy-detalle strong{color:var(--tinta); font-weight:600}
+.aviso{display:inline-flex; align-items:center; gap:6px; margin-top:10px; padding:3px 10px;
+  border-radius:999px; font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase;
+  font-family:"Archivo",sans-serif}
+.aviso.festivo{background:var(--festivo-suave); color:var(--festivo)}
+.aviso.vac{background:var(--ausente-suave); color:var(--ausente)}
+
+/* tira de proximos dias */
+.tira{display:flex; gap:0; border-top:1px solid var(--borde); background:var(--superficie-2);
+  overflow-x:auto; scrollbar-width:thin}
+.tira-dia{flex:1 0 108px; padding:10px 12px 12px; border:0; border-right:1px solid var(--borde);
+  display:flex; flex-direction:column; gap:3px; background:none; font:inherit; color:inherit;
+  text-align:left; cursor:pointer; -webkit-appearance:none; appearance:none}
+.tira-dia:hover{background:var(--superficie-3)}
+.tira-dia:last-child{border-right:0}
+.tira-dia .dow{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--tinta-3);
+  font-family:"Archivo",sans-serif; font-weight:700}
+.tira-dia .num{font-size:13px; color:var(--tinta-3)}
+.tira-dia .quien{font-weight:700; font-size:15px; display:flex; align-items:center; gap:6px}
+.tira-dia .quien .punto{width:9px; height:9px}
+.tira-dia.finde{background:var(--superficie-3)}
+
+/* ---------- controles ---------- */
+.controles{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap}
+.equipo{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.chip{display:inline-flex; align-items:center; gap:7px; padding:6px 13px 6px 10px; border-radius:999px;
+  border:1px solid var(--borde-fuerte); background:var(--superficie); color:var(--tinta-2);
+  font-size:14px; font-weight:600; cursor:pointer; font-family:inherit;
+  transition:background .15s ease, color .15s ease, border-color .15s ease}
+.chip:hover{border-color:var(--tinta-3)}
+.chip .punto{width:11px; height:11px}
+.chip[aria-pressed="true"]{border-color:currentColor}
+.chip.limpiar{padding:6px 13px; color:var(--tinta-3)}
+.nav-mes{display:flex; align-items:center; gap:6px}
+.nav-mes button{height:34px; min-width:34px; border-radius:8px; border:1px solid var(--borde-fuerte);
+  background:var(--superficie); color:var(--tinta); font-size:17px; line-height:1; cursor:pointer;
+  font-family:inherit}
+.nav-mes button:hover:not(:disabled){background:var(--superficie-3)}
+.nav-mes button:disabled{opacity:.35; cursor:default}
+.nav-mes .rotulo-mes{min-width:186px; text-align:center; font-family:"Archivo",sans-serif;
+  font-weight:700; font-size:18px; letter-spacing:-.01em; text-transform:capitalize}
+button:focus-visible, .chip:focus-visible{outline:2px solid var(--acento); outline-offset:2px}
+
+/* ---------- tablero ---------- */
+.tablero{display:grid; grid-template-columns:minmax(0,1fr) 288px; gap:18px; align-items:start}
+.calendario{background:var(--superficie); border:1px solid var(--borde); border-radius:var(--r);
+  box-shadow:var(--sombra); overflow:hidden}
+.dow-fila{display:grid; grid-template-columns:repeat(7,1fr); background:var(--superficie-3);
+  border-bottom:1px solid var(--borde)}
+.dow-fila span{padding:8px 10px; font-family:"Archivo",sans-serif; font-size:11px; font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--tinta-3)}
+.rejilla{display:grid; grid-template-columns:repeat(7,1fr)}
+.celda{min-height:98px; padding:8px 9px 10px; border-right:1px solid var(--borde);
+  border-bottom:1px solid var(--borde); background:var(--superficie); display:flex;
+  flex-direction:column; gap:5px; text-align:left; font:inherit; color:inherit;
+  cursor:pointer; -webkit-appearance:none; appearance:none; border-top:0; border-left:0;
+  transition:filter .15s ease, box-shadow .15s ease}
+.celda:nth-child(7n){border-right:0}
+.celda:hover:not(.vacia){box-shadow:inset 0 0 0 2px var(--borde-fuerte)}
+.celda.sel{box-shadow:inset 0 0 0 2px var(--tinta)}
+.celda.vacia{background:var(--superficie-2); cursor:default}
+.celda .fecha{display:flex; align-items:center; justify-content:space-between; gap:6px}
+.celda .n{font-size:13px; font-weight:600; color:var(--tinta-3)}
+.celda.hoy-celda .n{background:var(--tinta); color:var(--papel); border-radius:6px;
+  padding:1px 7px; font-weight:700}
+.celda .marca-dia{font-size:10px; font-family:"Archivo",sans-serif; font-weight:700;
+  letter-spacing:.08em; text-transform:uppercase}
+.celda .guardia{display:flex; align-items:center; gap:6px; font-weight:700; font-size:15px; line-height:1.2}
+.celda .guardia .punto{width:9px; height:9px}
+.nom-corto{display:none}
+.celda .oficina{font-size:12px; color:var(--tinta-3); line-height:1.35}
+.celda .ausencia{font-size:11px; font-weight:600; color:var(--ausente)}
+.rejilla.filtrada .celda:not(.resaltada){filter:saturate(.12) opacity(.45)}
+
+.detalle{border-top:1px solid var(--borde); padding:14px 16px; display:flex; gap:16px;
+  align-items:flex-start; flex-wrap:wrap; background:var(--superficie-2)}
+.detalle .dia-txt{font-family:"Archivo",sans-serif; font-weight:700; font-size:15px; min-width:150px}
+.detalle .quien{display:flex; align-items:center; gap:7px; font-weight:700; font-size:17px}
+.detalle .quien .punto{width:11px; height:11px}
+.detalle .col{display:flex; flex-direction:column; gap:3px}
+.detalle .rot{font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--tinta-3);
+  font-family:"Archivo",sans-serif; font-weight:700}
+.detalle .txt{font-size:15px; color:var(--tinta-2)}
+.detalle .cerrar{margin-left:auto; border:0; background:none; color:var(--tinta-3);
+  font-size:20px; line-height:1; cursor:pointer; padding:2px 6px; font-family:inherit}
+.detalle .cerrar:hover{color:var(--tinta)}
+
+.panel{display:flex; flex-direction:column; gap:14px}
+.tarjeta{background:var(--superficie); border:1px solid var(--borde); border-radius:var(--r);
+  box-shadow:var(--sombra); padding:15px 16px}
+.tarjeta h3{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--tinta-3);
+  font-weight:700; margin-bottom:12px}
+.reparto{display:flex; flex-direction:column; gap:9px}
+.reparto-fila{display:grid; grid-template-columns:78px 1fr 30px; align-items:center; gap:9px; font-size:14px}
+.reparto-fila .nom{font-weight:600; display:flex; align-items:center; gap:6px}
+.reparto-fila .nom .punto{width:9px; height:9px}
+.barra{height:9px; border-radius:999px; background:var(--superficie-3); overflow:hidden}
+.barra i{display:block; height:100%; border-radius:999px}
+.reparto-fila .cifra{text-align:right; font-size:13px; color:var(--tinta-2)}
+.lista-notas{display:flex; flex-direction:column; gap:9px; font-size:14px}
+.nota-item{display:flex; gap:9px; align-items:baseline}
+.nota-item .cuando{font-size:12px; color:var(--tinta-3); flex:none; min-width:52px}
+.vacio{color:var(--tinta-3); font-size:14px}
+.mi-turno{border-color:transparent}
+.mi-turno .cuenta{font-family:"Archivo",sans-serif; font-size:30px; font-weight:800; line-height:1.1;
+  letter-spacing:-.02em}
+.mi-turno .cuando-txt{color:var(--tinta-2); font-size:14px; margin-top:2px}
+
+.pie{border-top:1px solid var(--borde); padding-top:12px; font-size:12.5px; color:var(--tinta-3);
+  display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.pie code{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--tinta-2)}
+
+@media (max-width:900px){
+  .tablero{grid-template-columns:1fr}
+  .panel{order:-1}
+}
+@media (max-width:640px){
+  .marco{padding:14px 12px 40px; gap:14px}
+  .hoy-cuerpo{padding:16px; gap:16px}
+  .sello{text-align:left}
+  .dow-fila span{padding:6px 2px; text-align:center; font-size:10px; letter-spacing:.04em}
+  .celda{min-height:62px; padding:5px 2px 7px; gap:3px; align-items:center; text-align:center}
+  .celda .fecha{justify-content:center}
+  .celda .guardia{gap:3px; justify-content:center; font-size:11.5px; letter-spacing:.01em}
+  .celda .guardia .punto{width:7px; height:7px}
+  .celda .oficina, .celda .ausencia, .celda .marca-dia{display:none}
+  .nom-largo{display:none}
+  .nom-corto{display:inline}
+  .nav-mes .rotulo-mes{min-width:118px; font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important}}
+</style>
+</head>
+<body>
+
+<div class="marco">
+  <header class="cabecera">
+    <div class="marca">
+      <span class="org">Planet Fitness México</span>
+      <h1>Guardias IT</h1>
+    </div>
+    <div class="sello">
+      Última lectura: <span class="mono">21/09/2026 16:10</span>
+    </div>
+  </header>
+
+  <section class="hoy">
+    <div class="hoy-cuerpo">
+      <div class="hoy-fecha">
+        <span class="dia mono" id="hoy-dia">—</span>
+        <span class="mes" id="hoy-mes"></span>
+      </div>
+      <div class="hoy-texto">
+        <div class="hoy-linea">
+          <span class="rotulo" id="hoy-rotulo">Guardia de hoy</span>
+          <button class="volver-hoy" id="volver-hoy" type="button" hidden>Volver a hoy</button>
+        </div>
+        <div class="hoy-nombre">
+          <span class="punto" id="hoy-punto"></span>
+          <h2 id="hoy-nombre">—</h2>
+        </div>
+        <div class="hoy-detalle" id="hoy-detalle"></div>
+        <div id="hoy-avisos"></div>
+      </div>
+    </div>
+    <div class="tira" id="tira"></div>
+  </section>
+
+  <div class="controles">
+    <div class="equipo" id="equipo"></div>
+    <div class="nav-mes">
+      <button id="ant" type="button" aria-label="Mes anterior">&lsaquo;</button>
+      <span class="rotulo-mes" id="rotulo-mes"></span>
+      <button id="sig" type="button" aria-label="Mes siguiente">&rsaquo;</button>
+      <button id="ir-hoy" type="button" style="padding:0 12px;font-size:13px;font-weight:600">Hoy</button>
+    </div>
+  </div>
+
+  <div class="tablero">
+    <section class="calendario">
+      <div class="dow-fila" id="dow"></div>
+      <div class="rejilla" id="rejilla"></div>
+      <div class="detalle" id="detalle" hidden></div>
+    </section>
+
+    <aside class="panel">
+      <div class="tarjeta mi-turno" id="mi-turno" hidden>
+        <h3 id="mi-turno-titulo">Siguiente guardia</h3>
+        <div class="cuenta" id="mi-turno-cuenta"></div>
+        <div class="cuando-txt" id="mi-turno-cuando"></div>
+      </div>
+      <div class="tarjeta">
+        <h3 id="titulo-reparto">Reparto del mes</h3>
+        <div class="reparto" id="reparto"></div>
+      </div>
+      <div class="tarjeta">
+        <h3>Vacaciones y festivos del mes</h3>
+        <div class="lista-notas" id="notas"></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="pie">
+    <span>Todos los nombres del día asisten a oficina. El marcado cubre además la guardia de 18:00 a 23:00 al salir.</span>
+    <span>Origen: <code>Calendario guardias IT.xlsx</code></span>
+  </footer>
+</div>
+
+<script>
+const DATOS = {"2025-12-28":{"g":"Oscar","o":["Oscar"]},"2025-12-29":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2025-12-30":{"g":"Oscar","o":["Diego","Oscar"]},"2025-12-31":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-01-01":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"],"f":{"nombre":"Año Nuevo","tipo":"ley"}},"2026-01-02":{"g":"Jesus","o":["Jesus"]},"2026-01-03":{"g":"Oscar","o":["Oscar"]},"2026-01-04":{"g":"Oscar","o":["Oscar"]},"2026-01-05":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-01-06":{"g":"Javier","o":["Javier","Jesus"]},"2026-01-07":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-01-08":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-01-09":{"g":"Oscar","o":["Oscar"]},"2026-01-10":{"g":"Javier","o":["Javier"]},"2026-01-11":{"g":"Javier","o":["Javier"]},"2026-01-12":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-01-13":{"g":"Diego","o":["Diego","Oscar"]},"2026-01-14":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-01-15":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-01-16":{"g":"Javier","o":["Javier"]},"2026-01-17":{"g":"Diego","o":["Diego"]},"2026-01-18":{"g":"Diego","o":["Diego"]},"2026-01-19":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-01-20":{"g":"Jesus","o":["Javier","Jesus"]},"2026-01-21":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-01-22":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-01-23":{"g":"Diego","o":["Diego"]},"2026-01-24":{"g":"Jesus","o":["Jesus"]},"2026-01-25":{"g":"Jesus","o":["Jesus"]},"2026-01-26":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-01-27":{"g":"Oscar","o":["Diego","Oscar"]},"2026-01-28":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-01-29":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-01-30":{"g":"Jesus","o":["Jesus"]},"2026-01-31":{"g":"Oscar","o":["Oscar"]},"2026-02-01":{"g":"Oscar","o":["Oscar"]},"2026-02-02":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"],"f":{"nombre":"Día de la Constitución","tipo":"ley"}},"2026-02-03":{"g":"Oscar","o":["Diego","Oscar"]},"2026-02-04":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-02-05":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-02-06":{"g":"Oscar","o":["Oscar"]},"2026-02-07":{"g":"Oscar","o":["Oscar"]},"2026-02-08":{"g":"Oscar","o":["Oscar"]},"2026-02-09":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-02-10":{"g":"Javier","o":["Javier","Jesus"]},"2026-02-11":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-02-12":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-02-13":{"g":"Oscar","o":["Oscar"]},"2026-02-14":{"g":"Javier","o":["Javier"]},"2026-02-15":{"g":"Javier","o":["Javier"]},"2026-02-16":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-02-17":{"g":"Diego","o":["Diego","Oscar"]},"2026-02-18":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-02-19":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-02-20":{"g":"Javier","o":["Javier"]},"2026-02-21":{"g":"Diego","o":["Diego"]},"2026-02-22":{"g":"Diego","o":["Diego"]},"2026-02-23":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-02-24":{"g":"Jesus","o":["Javier","Jesus"]},"2026-02-25":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-02-26":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-02-27":{"g":"Diego","o":["Diego"]},"2026-02-28":{"g":"Jesus","o":["Jesus"]},"2026-03-01":{"g":"Jesus","o":["Jesus"]},"2026-03-02":{"g":"Jesus","o":["Diego","Javier","Jesus","Oscar"]},"2026-03-03":{"g":"Oscar","o":["Diego","Oscar"]},"2026-03-04":{"g":"Javier","o":["Diego","Javier","Jesus","Oscar"]},"2026-03-05":{"g":"Diego","o":["Diego","Javier","Jesus","Oscar"]},"2026-03-06":{"g":"Jesus","o":["Jesus"]},"2026-03-07":{"g":"Oscar","o":["Oscar"]},"2026-03-08":{"g":"Oscar","o":["Oscar"]},"2026-03-09":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-03-10":{"g":"Javier","o":["Javier","Jesus"]},"2026-03-11":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-03-12":{"g":"Javier","o":["Diego","Javier","Oscar"],"a":["VACACIONES JESUS"]},"2026-03-13":{"g":"Oscar","o":["Oscar"],"a":["VACACIONES JESUS"]},"2026-03-14":{"g":"Javier","o":["Javier"]},"2026-03-15":{"g":"Javier","o":["Javier"]},"2026-03-16":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"],"f":{"nombre":"Natalicio de Benito Juárez","tipo":"ley"}},"2026-03-17":{"g":"Diego","o":["Diego","Oscar"],"a":["VACACIONES JESUS"]},"2026-03-18":{"g":"Javier","o":["Diego","Javier","Oscar"],"a":["VACACIONES JESUS"]},"2026-03-19":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-03-20":{"g":"Javier","o":["Javier"]},"2026-03-21":{"g":"Diego","o":["Diego"]},"2026-03-22":{"g":"Diego","o":["Diego"]},"2026-03-23":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-03-24":{"g":"Jesus","o":["Javier","Jesus"]},"2026-03-25":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-03-26":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-03-27":{"g":"Diego","o":["Diego"],"a":["VACACIONES OSCAR"]},"2026-03-28":{"g":"Jesus","o":["Jesus"]},"2026-03-29":{"g":"Jesus","o":["Jesus"]},"2026-03-30":{"g":"Jesus","o":["Diego","Javier","Jesus"],"a":["VACACIONES OSCAR"]},"2026-03-31":{"g":"Diego","o":["Diego"],"a":["VACACIONES OSCAR"]},"2026-04-01":{"g":"Diego","o":["Diego","Javier","Jesus"],"a":["VACACIONES OSCAR"]},"2026-04-02":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"],"f":{"nombre":"Jueves Santo","tipo":"empresa"}},"2026-04-03":{"g":"Jesus","o":["Jesus"],"f":{"nombre":"Viernes Santo","tipo":"empresa"}},"2026-04-04":{"g":"Oscar","o":["Oscar"]},"2026-04-05":{"g":"Oscar","o":["Oscar"]},"2026-04-06":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-04-07":{"g":"Oscar","o":["Javier","Jesus","Oscar"]},"2026-04-08":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-04-09":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-04-10":{"g":"Oscar","o":["Oscar"]},"2026-04-11":{"g":"Oscar","o":["Oscar"]},"2026-04-12":{"g":"Oscar","o":["Oscar"]},"2026-04-13":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-04-14":{"g":"Diego","o":["Diego","Javier"]},"2026-04-15":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-04-16":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-04-17":{"g":"Jesus","o":["Jesus"]},"2026-04-18":{"g":"Diego","o":["Diego"]},"2026-04-19":{"g":"Diego","o":["Diego"]},"2026-04-20":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-04-21":{"g":"Jesus","o":["Oscar","Jesus"]},"2026-04-22":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-04-23":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-04-24":{"g":"Diego","o":["Diego"]},"2026-04-25":{"g":"Jesus","o":["Jesus"]},"2026-04-26":{"g":"Jesus","o":["Jesus"]},"2026-04-27":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-04-28":{"g":"Oscar","o":["Diego","Oscar"]},"2026-04-29":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-04-30":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-05-01":{"g":"Jesus","o":["Jesus"],"f":{"nombre":"Día del Trabajo","tipo":"ley"}},"2026-05-02":{"g":"Oscar","o":["Oscar"]},"2026-05-03":{"g":"Oscar","o":["Oscar"]},"2026-05-04":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-05-05":{"g":"Javier","o":["Javier","Jesus"]},"2026-05-06":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-05-07":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-05-08":{"g":"Jesus","o":["Jesus"]},"2026-05-09":{"g":"Javier","o":["Javier"]},"2026-05-10":{"g":"Javier","o":["Javier"]},"2026-05-11":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-05-12":{"g":"Diego","o":["Diego","Oscar"]},"2026-05-13":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-05-14":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-05-15":{"g":"Javier","o":["Javier"]},"2026-05-16":{"g":"Diego","o":["Diego"]},"2026-05-17":{"g":"Diego","o":["Diego"]},"2026-05-18":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-05-19":{"g":"Jesus","o":["Javier","Jesus"]},"2026-05-20":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-05-21":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-05-22":{"g":"Diego","o":["Diego"]},"2026-05-23":{"g":"Jesus","o":["Jesus"]},"2026-05-24":{"g":"Jesus","o":["Jesus"]},"2026-05-25":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-05-26":{"g":"Oscar","o":["Diego","Oscar"]},"2026-05-27":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-05-28":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-05-29":{"g":"Oscar","o":["Oscar"]},"2026-05-30":{"g":"Oscar","o":["Oscar"]},"2026-05-31":{"g":"Oscar","o":["Oscar"]},"2026-06-01":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-06-02":{"g":"Javier","o":["Javier","Jesus"]},"2026-06-03":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-06-04":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-06-05":{"g":"Oscar","o":["Oscar"]},"2026-06-06":{"g":"Javier","o":["Javier"]},"2026-06-07":{"g":"Javier","o":["Javier"]},"2026-06-08":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-06-09":{"g":"Diego","o":["Diego","Oscar"]},"2026-06-10":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-06-11":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-06-12":{"g":"Javier","o":["Javier"]},"2026-06-13":{"g":"Diego","o":["Diego"]},"2026-06-14":{"g":"Diego","o":["Diego"]},"2026-06-15":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-06-16":{"g":"Jesus","o":["Javier","Jesus"]},"2026-06-17":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-06-18":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-06-19":{"g":"Jesus","o":["Jesus"]},"2026-06-20":{"g":"Jesus","o":["Jesus"]},"2026-06-21":{"g":"Jesus","o":["Jesus"]},"2026-06-22":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-06-23":{"g":"Oscar","o":["Diego","Oscar"]},"2026-06-24":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-06-25":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-06-26":{"g":"Diego","o":["Diego"]},"2026-06-27":{"g":"Oscar","o":["Oscar"]},"2026-06-28":{"g":"Oscar","o":["Oscar"]},"2026-06-29":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-06-30":{"g":"Javier","o":["Javier","Jesus"]},"2026-07-01":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-07-02":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-07-03":{"g":"Oscar","o":["Oscar"]},"2026-07-04":{"g":"Javier","o":["Javier"]},"2026-07-05":{"g":"Javier","o":["Javier"]},"2026-07-06":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-07-07":{"g":"Diego","o":["Diego","Oscar"]},"2026-07-08":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-07-09":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-07-10":{"g":"Javier","o":["Javier"]},"2026-07-11":{"g":"Diego","o":["Diego"]},"2026-07-12":{"g":"Diego","o":["Diego"]},"2026-07-13":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-07-14":{"g":"Jesus","o":["Javier","Jesus"]},"2026-07-15":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-07-16":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-07-17":{"g":"Diego","o":["Diego"]},"2026-07-18":{"g":"Jesus","o":["Jesus"]},"2026-07-19":{"g":"Jesus","o":["Jesus"]},"2026-07-20":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-07-21":{"g":"Oscar","o":["Diego","Oscar"]},"2026-07-22":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-07-23":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-07-24":{"g":"Jesus","o":["Jesus"]},"2026-07-25":{"g":"Oscar","o":["Oscar"]},"2026-07-26":{"g":"Oscar","o":["Oscar"]},"2026-07-27":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-07-28":{"g":"Javier","o":["Javier","Jesus"]},"2026-07-29":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-07-30":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-07-31":{"g":"Oscar","o":["Oscar"]},"2026-08-01":{"g":"Javier","o":["Javier"]},"2026-08-02":{"g":"Javier","o":["Javier"]},"2026-08-03":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-08-04":{"g":"Diego","o":["Diego","Oscar"]},"2026-08-05":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-08-06":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-08-07":{"g":"Javier","o":["Javier"]},"2026-08-08":{"g":"Diego","o":["Diego"]},"2026-08-09":{"g":"Diego","o":["Diego"]},"2026-08-10":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-08-11":{"g":"Jesus","o":["Javier","Jesus"]},"2026-08-12":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-08-13":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-08-14":{"g":"Diego","o":["Diego"]},"2026-08-15":{"g":"Jesus","o":["Jesus"]},"2026-08-16":{"g":"Jesus","o":["Jesus"]},"2026-08-17":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-08-18":{"g":"Oscar","o":["Diego","Oscar"]},"2026-08-19":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-08-20":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-08-21":{"g":"Jesus","o":["Jesus"]},"2026-08-22":{"g":"Oscar","o":["Oscar"]},"2026-08-23":{"g":"Oscar","o":["Oscar"]},"2026-08-24":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-08-25":{"g":"Javier","o":["Javier","Jesus"]},"2026-08-26":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-08-27":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-08-28":{"g":"Oscar","o":["Oscar"]},"2026-08-29":{"g":"Javier","o":["Javier"]},"2026-08-30":{"g":"Javier","o":["Javier"]},"2026-08-31":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-09-01":{"g":"Diego","o":["Diego","Oscar"]},"2026-09-02":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-09-03":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-09-04":{"g":"Javier","o":["Javier"]},"2026-09-05":{"g":"Diego","o":["Diego"]},"2026-09-06":{"g":"Diego","o":["Diego"]},"2026-09-07":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-09-08":{"g":"Jesus","o":["Javier","Jesus"]},"2026-09-09":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-09-10":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-09-11":{"g":"Diego","o":["Diego"]},"2026-09-12":{"g":"Jesus","o":["Jesus"]},"2026-09-13":{"g":"Jesus","o":["Jesus"]},"2026-09-14":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-09-15":{"g":"Oscar","o":["Diego","Oscar"],"f":{"nombre":"Víspera del Grito","tipo":"empresa"}},"2026-09-16":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"],"f":{"nombre":"Independencia de México","tipo":"ley"}},"2026-09-17":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-09-18":{"g":"Jesus","o":["Jesus"]},"2026-09-19":{"g":"Oscar","o":["Oscar"]},"2026-09-20":{"g":"Oscar","o":["Oscar"]},"2026-09-21":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-09-22":{"g":"Javier","o":["Javier","Jesus"]},"2026-09-23":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-09-24":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-09-25":{"g":"Oscar","o":["Oscar"]},"2026-09-26":{"g":"Javier","o":["Javier"]},"2026-09-27":{"g":"Javier","o":["Javier"]},"2026-09-28":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-09-29":{"g":"Diego","o":["Diego","Oscar"]},"2026-09-30":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-10-01":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-10-02":{"g":"Javier","o":["Javier"]},"2026-10-03":{"g":"Diego","o":["Diego"]},"2026-10-04":{"g":"Diego","o":["Diego"]},"2026-10-05":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-10-06":{"g":"Jesus","o":["Javier","Jesus"]},"2026-10-07":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-10-08":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-10-09":{"g":"Diego","o":["Diego"]},"2026-10-10":{"g":"Jesus","o":["Jesus"]},"2026-10-11":{"g":"Jesus","o":["Jesus"]},"2026-10-12":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-10-13":{"g":"Oscar","o":["Diego","Oscar"]},"2026-10-14":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-10-15":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-10-16":{"g":"Jesus","o":["Jesus"]},"2026-10-17":{"g":"Oscar","o":["Oscar"]},"2026-10-18":{"g":"Oscar","o":["Oscar"]},"2026-10-19":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-10-20":{"g":"Javier","o":["Javier","Jesus"]},"2026-10-21":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-10-22":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-10-23":{"g":"Oscar","o":["Oscar"]},"2026-10-24":{"g":"Javier","o":["Javier"]},"2026-10-25":{"g":"Javier","o":["Javier"]},"2026-10-26":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-10-27":{"g":"Diego","o":["Diego","Oscar"]},"2026-10-28":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-10-29":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-10-30":{"g":"Javier","o":["Javier"]},"2026-10-31":{"g":"Diego","o":["Diego"]},"2026-11-01":{"g":"Diego","o":["Diego"]},"2026-11-02":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-11-03":{"g":"Jesus","o":["Javier","Jesus"]},"2026-11-04":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-11-05":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-11-06":{"g":"Diego","o":["Diego"]},"2026-11-07":{"g":"Jesus","o":["Jesus"]},"2026-11-08":{"g":"Jesus","o":["Jesus"]},"2026-11-09":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-11-10":{"g":"Oscar","o":["Diego","Oscar"]},"2026-11-11":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-11-12":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-11-13":{"g":"Jesus","o":["Jesus"]},"2026-11-14":{"g":"Oscar","o":["Oscar"]},"2026-11-15":{"g":"Oscar","o":["Oscar"]},"2026-11-16":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"],"f":{"nombre":"Revolución Mexicana","tipo":"ley"}},"2026-11-17":{"g":"Javier","o":["Javier","Jesus"]},"2026-11-18":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-11-19":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-11-20":{"g":"Oscar","o":["Oscar"]},"2026-11-21":{"g":"Javier","o":["Javier"]},"2026-11-22":{"g":"Javier","o":["Javier"]},"2026-11-23":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-11-24":{"g":"Diego","o":["Diego","Oscar"]},"2026-11-25":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-11-26":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-11-27":{"g":"Javier","o":["Javier"]},"2026-11-28":{"g":"Diego","o":["Diego"]},"2026-11-29":{"g":"Diego","o":["Diego"]},"2026-11-30":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-12-01":{"g":"Jesus","o":["Javier","Jesus"]},"2026-12-02":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-12-03":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-12-04":{"g":"Diego","o":["Diego"]},"2026-12-05":{"g":"Jesus","o":["Jesus"]},"2026-12-06":{"g":"Jesus","o":["Jesus"]},"2026-12-07":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-12-08":{"g":"Oscar","o":["Diego","Oscar"]},"2026-12-09":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-12-10":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-12-11":{"g":"Jesus","o":["Jesus"]},"2026-12-12":{"g":"Oscar","o":["Oscar"]},"2026-12-13":{"g":"Oscar","o":["Oscar"]},"2026-12-14":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-12-15":{"g":"Javier","o":["Javier","Jesus"]},"2026-12-16":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-12-17":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-12-18":{"g":"Oscar","o":["Oscar"]},"2026-12-19":{"g":"Javier","o":["Javier"]},"2026-12-20":{"g":"Javier","o":["Javier"]},"2026-12-21":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2026-12-22":{"g":"Diego","o":["Diego","Oscar"]},"2026-12-23":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]},"2026-12-24":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-12-25":{"g":"Javier","o":["Javier"],"f":{"nombre":"Navidad","tipo":"ley"}},"2026-12-26":{"g":"Diego","o":["Diego"]},"2026-12-27":{"g":"Diego","o":["Diego"]},"2026-12-28":{"g":"Diego","o":["Diego","Javier","Oscar","Jesus"]},"2026-12-29":{"g":"Jesus","o":["Javier","Jesus"]},"2026-12-30":{"g":"Oscar","o":["Diego","Javier","Oscar","Jesus"]},"2026-12-31":{"g":"Javier","o":["Diego","Javier","Oscar","Jesus"]},"2027-01-01":{"g":"Diego","o":["Diego"],"f":{"nombre":"Año Nuevo","tipo":"ley"}},"2027-01-02":{"g":"Jesus","o":["Jesus"]},"2027-01-03":{"g":"Jesus","o":["Jesus"]},"2027-01-04":{"g":"Jesus","o":["Diego","Javier","Oscar","Jesus"]}};
+const COLORES = {"Oscar": "oscar", "Diego": "diego", "Jesus": "jesus", "Javier": "javier"};
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto",
+               "septiembre","octubre","noviembre","diciembre"];
+const DOW = ["dom","lun","mar","mié","jue","vie","sáb"];
+const DOW_LARGO = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const HORARIO = "18:00 a 23:00";
+
+const clave = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+const desdeClave = s => { const p = s.split("-").map(Number); return new Date(p[0], p[1]-1, p[2]); };
+const color = n => COLORES[n] ? "var(--p-" + COLORES[n] + ")" : "var(--tinta-3)";
+const colorBg = n => COLORES[n] ? "var(--p-" + COLORES[n] + "-bg)" : "var(--superficie-3)";
+const fechas = Object.keys(DATOS).sort();
+const HOY = new Date(); HOY.setHours(0,0,0,0);
+
+let filtro = null;
+try { filtro = localStorage.getItem("guardias-persona") || null; } catch(e) { filtro = null; }
+if (filtro && !COLORES[filtro]) filtro = null;
+
+const primero = desdeClave(fechas[0]), ultimo = desdeClave(fechas[fechas.length-1]);
+const mesMin = new Date(primero.getFullYear(), primero.getMonth(), 1);
+const mesMax = new Date(ultimo.getFullYear(), ultimo.getMonth(), 1);
+let cursor = new Date(HOY.getFullYear(), HOY.getMonth(), 1);
+if (cursor < mesMin) cursor = new Date(mesMin);
+if (cursor > mesMax) cursor = new Date(mesMax);
+
+function textoFecha(d){ return d.getDate() + " " + MESES[d.getMonth()].slice(0,3) + " " + d.getFullYear(); }
+function corto(n){ return n ? n.slice(0,3) : "—"; }
+function rotFestivo(f){ return f.tipo === "ley" ? "Festivo de ley" : "Festivo"; }
+
+/* ---------- detalle de un día ---------- */
+let diaAbierto = null;
+function mostrarDetalle(k){
+  const caja = document.getElementById("detalle");
+  const d = DATOS[k];
+  if (diaAbierto === k || !d){   // segundo clic sobre el mismo día: cerrar y volver a hoy
+    cerrarDetalle();
+    return;
+  }
+  diaAbierto = k;
+  enfocar(k, false);
+  const f = desdeClave(k);
+  const oficina = d.o || [];
+  const dow = DOW_LARGO[f.getDay()];
+  let html = '<span class="dia-txt">' + dow.charAt(0).toUpperCase() + dow.slice(1) + " " +
+    f.getDate() + " de " + MESES[f.getMonth()] + "</span>" +
+    '<span class="col"><span class="rot">Guardia ' + HORARIO + "</span>" +
+    '<span class="quien" style="color:' + color(d.g) + '"><span class="punto" style="background:' +
+    color(d.g) + '"></span>' + (d.g || "Sin asignar") + "</span></span>" +
+    '<span class="col"><span class="rot">En oficina</span><span class="txt">' +
+    (oficina.length ? oficina.join(", ") : "Nadie") + "</span></span>";
+  if (d.f)
+    html += '<span class="col"><span class="rot">' + rotFestivo(d.f) +
+      '</span><span class="txt" style="color:var(--festivo)">' + d.f.nombre + "</span></span>";
+  (d.a || []).forEach(t => {
+    html += '<span class="col"><span class="rot">Ausencia</span><span class="txt" style="color:var(--ausente)">' +
+      t.charAt(0) + t.slice(1).toLowerCase() + "</span></span>";
+  });
+  html += '<button class="cerrar" type="button" aria-label="Cerrar detalle">&times;</button>';
+  caja.innerHTML = html;
+  caja.hidden = false;
+  caja.querySelector(".cerrar").addEventListener("click", cerrarDetalle);
+}
+
+function cerrarDetalle(){
+  diaAbierto = null;
+  document.getElementById("detalle").hidden = true;
+  enfocar(clave(HOY), false);
+}
+
+/* ---------- bloque superior: el día enfocado ---------- */
+let foco = clave(HOY);
+
+function pintarFoco(){
+  const k = foco, f = desdeClave(k), d = DATOS[k];
+  const esHoy = (k === clave(HOY));
+  document.getElementById("hoy-dia").textContent = f.getDate();
+  document.getElementById("hoy-mes").textContent = MESES[f.getMonth()].slice(0,3);
+  document.getElementById("volver-hoy").hidden = esHoy;
+  const nombre = document.getElementById("hoy-nombre");
+  const punto = document.getElementById("hoy-punto");
+  const detalle = document.getElementById("hoy-detalle");
+  const avisos = document.getElementById("hoy-avisos");
+  const rotulo = document.getElementById("hoy-rotulo");
+  avisos.textContent = "";
+  if (!d){
+    rotulo.textContent = DOW_LARGO[f.getDay()] + " " + f.getDate() + " de " + MESES[f.getMonth()];
+    nombre.textContent = "Sin rol cargado";
+    nombre.style.color = "var(--tinta-3)";
+    punto.style.display = "none";
+    detalle.textContent = "El rol cargado va del " + textoFecha(primero) + " al " + textoFecha(ultimo) + ".";
+    return;
+  }
+  rotulo.textContent = (esHoy ? "Guardia de hoy · " : "Guardia del ") +
+    DOW_LARGO[f.getDay()] + " " + f.getDate() + " de " + MESES[f.getMonth()] + " · " + HORARIO;
+  nombre.textContent = d.g || "Sin asignar";
+  nombre.style.color = color(d.g);
+  punto.style.display = "";
+  punto.style.background = color(d.g);
+  const enOficina = d.o || [];
+  detalle.innerHTML = enOficina.length
+    ? "En oficina: <strong>" + enOficina.join("</strong>, <strong>") + "</strong>"
+    : "Sin personal en oficina este día.";
+  if (d.f)
+    avisos.insertAdjacentHTML("beforeend", '<span class="aviso festivo">' + d.f.nombre +
+      (d.f.tipo === "ley" ? " · festivo de ley" : "") + "</span> ");
+  (d.a || []).forEach(t => avisos.insertAdjacentHTML("beforeend",
+    '<span class="aviso vac">' + t.toLowerCase() + '</span> '));
+}
+
+/* ---------- tira: los 7 días siguientes al día enfocado ---------- */
+function pintarTira(){
+  const base = desdeClave(foco);
+  const cont = document.getElementById("tira");
+  cont.textContent = "";
+  for (let i = 1; i <= 7; i++){
+    const f = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+    const k = clave(f), d = DATOS[k];
+    if (!d) continue;
+    const finde = f.getDay() === 0 || f.getDay() === 6;
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = "tira-dia" + (finde ? " finde" : "");
+    el.innerHTML = '<span class="dow">' + DOW[f.getDay()] + '</span>' +
+      '<span class="num mono">' + f.getDate() + " " + MESES[f.getMonth()].slice(0,3) + '</span>' +
+      '<span class="quien" style="color:' + color(d.g) + '"><span class="punto" style="background:' +
+      color(d.g) + '"></span>' + (d.g || "—") + '</span>';
+    el.addEventListener("click", () => enfocar(k, true));
+    cont.appendChild(el);
+  }
+}
+
+/* ---------- enfocar un día ---------- */
+function enfocar(k, irAlMes){
+  if (!DATOS[k]) return;
+  foco = k;
+  const f = desdeClave(k);
+  if (irAlMes && (f.getFullYear() !== cursor.getFullYear() || f.getMonth() !== cursor.getMonth())){
+    cursor = new Date(f.getFullYear(), f.getMonth(), 1);
+    pintarMes();
+  }
+  marcarSeleccion();
+  pintarFoco();
+  pintarTira();
+  // en celular el bloque de arriba queda fuera de vista: hay que llevarlo al usuario
+  if (window.matchMedia("(max-width:640px)").matches){
+    const arriba = document.querySelector(".hoy");
+    if (arriba) arriba.scrollIntoView({behavior: "smooth", block: "start"});
+  }
+}
+
+function marcarSeleccion(){
+  const previo = document.querySelector(".celda.sel");
+  if (previo) previo.classList.remove("sel");
+  const sel = document.querySelector('.celda[data-fecha="' + foco + '"]');
+  if (sel) sel.classList.add("sel");
+}
+
+/* ---------- chips del equipo ---------- */
+function pintarEquipo(){
+  const cont = document.getElementById("equipo");
+  cont.textContent = "";
+  Object.keys(COLORES).forEach(n => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.setAttribute("aria-pressed", String(filtro === n));
+    b.style.color = filtro === n ? color(n) : "";
+    b.style.background = filtro === n ? colorBg(n) : "";
+    b.innerHTML = '<span class="punto" style="background:' + color(n) + '"></span>' + n;
+    b.addEventListener("click", () => {
+      filtro = (filtro === n) ? null : n;
+      try {
+        if (filtro) localStorage.setItem("guardias-persona", filtro);
+        else localStorage.removeItem("guardias-persona");
+      } catch(e){}
+      pintarEquipo(); pintarMes(); pintarMiTurno();
+    });
+    cont.appendChild(b);
+  });
+  if (filtro){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip limpiar";
+    b.textContent = "Ver a todos";
+    b.addEventListener("click", () => {
+      filtro = null;
+      try { localStorage.removeItem("guardias-persona"); } catch(e){}
+      pintarEquipo(); pintarMes(); pintarMiTurno();
+    });
+    cont.appendChild(b);
+  }
+}
+
+/* ---------- calendario ---------- */
+function pintarDow(){
+  const cont = document.getElementById("dow");
+  cont.textContent = "";
+  DOW.forEach(d => { const s = document.createElement("span"); s.textContent = d; cont.appendChild(s); });
+}
+
+function pintarMes(){
+  const anio = cursor.getFullYear(), mes = cursor.getMonth();
+  document.getElementById("rotulo-mes").textContent = MESES[mes] + " " + anio;
+  const rejilla = document.getElementById("rejilla");
+  rejilla.className = "rejilla" + (filtro ? " filtrada" : "");
+  rejilla.textContent = "";
+  diaAbierto = null;
+  document.getElementById("detalle").hidden = true;
+  const inicio = new Date(anio, mes, 1).getDay();
+  const dias = new Date(anio, mes + 1, 0).getDate();
+  for (let i = 0; i < inicio; i++){
+    const v = document.createElement("div");
+    v.className = "celda vacia";
+    rejilla.appendChild(v);
+  }
+  for (let n = 1; n <= dias; n++){
+    const f = new Date(anio, mes, n), k = clave(f), d = DATOS[k];
+    const c = document.createElement("button");
+    c.type = "button";
+    c.className = "celda";
+    c.dataset.fecha = k;
+    if (k === clave(HOY)) c.classList.add("hoy-celda");
+    if (d && filtro && d.g === filtro) c.classList.add("resaltada");
+    let marca = "";
+    if (d && d.f)
+      marca = '<span class="marca-dia" style="color:var(--festivo)" title="' + d.f.nombre +
+        '">Festivo</span>';
+    let cuerpo = '<div class="fecha"><span class="n mono">' + n + "</span>" + marca + "</div>";
+    if (d){
+      if (d.g) c.style.background = colorBg(d.g);
+      cuerpo += '<div class="guardia" style="color:' + color(d.g) + '"><span class="punto" style="background:' +
+        color(d.g) + '"></span><span class="nom-largo">' + (d.g || "—") + '</span>' +
+        '<span class="nom-corto">' + corto(d.g) + "</span></div>";
+      const otros = (d.o || []).filter(x => x !== d.g);
+      if (otros.length) cuerpo += '<div class="oficina">También: ' + otros.join(", ") + "</div>";
+      (d.a || []).forEach(t => { cuerpo += '<div class="ausencia">' + t.toLowerCase() + "</div>"; });
+      c.setAttribute("aria-label", DOW_LARGO[f.getDay()] + " " + n + " de " + MESES[mes] +
+        ", guardia " + (d.g || "sin asignar"));
+    } else {
+      cuerpo += '<div class="oficina">Sin datos</div>';
+    }
+    c.innerHTML = cuerpo;
+    c.addEventListener("click", () => mostrarDetalle(k));
+    rejilla.appendChild(c);
+  }
+  const resto = (7 - ((inicio + dias) % 7)) % 7;
+  for (let i = 0; i < resto; i++){
+    const v = document.createElement("div");
+    v.className = "celda vacia";
+    rejilla.appendChild(v);
+  }
+  document.getElementById("ant").disabled = new Date(anio, mes, 1) <= mesMin;
+  document.getElementById("sig").disabled = new Date(anio, mes, 1) >= mesMax;
+  marcarSeleccion();
+  pintarReparto(anio, mes);
+  pintarNotas(anio, mes);
+}
+
+/* ---------- paneles ---------- */
+function pintarReparto(anio, mes){
+  const cuenta = {};
+  Object.keys(COLORES).forEach(n => { cuenta[n] = 0; });
+  fechas.forEach(k => {
+    const f = desdeClave(k);
+    if (f.getFullYear() === anio && f.getMonth() === mes){
+      const g = DATOS[k].g;
+      if (g && cuenta[g] !== undefined) cuenta[g]++;
+    }
+  });
+  const valores = Object.keys(cuenta).map(n => cuenta[n]);
+  const max = Math.max(1, Math.max.apply(null, valores));
+  document.getElementById("titulo-reparto").textContent = "Guardias en " + MESES[mes];
+  const cont = document.getElementById("reparto");
+  cont.textContent = "";
+  Object.keys(COLORES).sort((a,b) => cuenta[b] - cuenta[a]).forEach(n => {
+    const fila = document.createElement("div");
+    fila.className = "reparto-fila";
+    fila.innerHTML = '<span class="nom" style="color:' + color(n) + '"><span class="punto" style="background:' +
+      color(n) + '"></span>' + n + '</span>' +
+      '<span class="barra"><i style="width:' + (cuenta[n] / max * 100) + '%;background:' + color(n) + '"></i></span>' +
+      '<span class="cifra mono">' + cuenta[n] + "</span>";
+    cont.appendChild(fila);
+  });
+}
+
+function pintarNotas(anio, mes){
+  const cont = document.getElementById("notas");
+  cont.textContent = "";
+  const items = [];
+  fechas.forEach(k => {
+    const f = desdeClave(k);
+    if (f.getFullYear() !== anio || f.getMonth() !== mes) return;
+    const d = DATOS[k];
+    if (d.f) items.push({f: f, txt: d.f.nombre + (d.f.tipo === "ley" ? " (por ley)" : ""),
+      col: "var(--festivo)"});
+    (d.a || []).forEach(t => items.push({f: f, txt: t.charAt(0) + t.slice(1).toLowerCase(), col: "var(--ausente)"}));
+  });
+  if (!items.length){
+    cont.innerHTML = '<span class="vacio">Sin festivos ni vacaciones registrados.</span>';
+    return;
+  }
+  items.forEach(i => {
+    const el = document.createElement("div");
+    el.className = "nota-item";
+    el.innerHTML = '<span class="cuando mono">' + DOW[i.f.getDay()] + " " + i.f.getDate() + '</span>' +
+      '<span class="que" style="color:' + i.col + '">' + i.txt + "</span>";
+    cont.appendChild(el);
+  });
+}
+
+function pintarMiTurno(){
+  const caja = document.getElementById("mi-turno");
+  if (!filtro){ caja.hidden = true; return; }
+  caja.hidden = false;
+  caja.style.background = colorBg(filtro);
+  document.getElementById("mi-turno-titulo").textContent = "Siguiente guardia de " + filtro;
+  const prox = fechas.filter(k => desdeClave(k) >= HOY && DATOS[k].g === filtro)[0];
+  const cuenta = document.getElementById("mi-turno-cuenta");
+  const cuando = document.getElementById("mi-turno-cuando");
+  cuenta.style.color = color(filtro);
+  if (!prox){
+    cuenta.textContent = "—";
+    cuando.textContent = "No hay guardias pendientes en el rol cargado.";
+    return;
+  }
+  const f = desdeClave(prox);
+  const faltan = Math.round((f - HOY) / 86400000);
+  cuenta.textContent = faltan === 0 ? "Hoy" : faltan === 1 ? "Mañana" : "En " + faltan + " días";
+  cuando.textContent = DOW_LARGO[f.getDay()] + " " + f.getDate() + " de " + MESES[f.getMonth()] +
+    " de " + f.getFullYear();
+}
+
+/* ---------- navegación ---------- */
+document.getElementById("ant").addEventListener("click", () => {
+  cursor = new Date(cursor.getFullYear(), cursor.getMonth() - 1, 1); pintarMes();
+});
+document.getElementById("sig").addEventListener("click", () => {
+  cursor = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1); pintarMes();
+});
+function irAHoy(){
+  cursor = new Date(HOY.getFullYear(), HOY.getMonth(), 1);
+  if (cursor < mesMin) cursor = new Date(mesMin);
+  if (cursor > mesMax) cursor = new Date(mesMax);
+  pintarMes();
+  enfocar(clave(HOY), false);
+}
+document.getElementById("ir-hoy").addEventListener("click", irAHoy);
+document.getElementById("volver-hoy").addEventListener("click", irAHoy);
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "ArrowLeft" && !document.getElementById("ant").disabled) document.getElementById("ant").click();
+  if (e.key === "ArrowRight" && !document.getElementById("sig").disabled) document.getElementById("sig").click();
+});
+
+pintarFoco(); pintarTira(); pintarEquipo(); pintarDow(); pintarMes(); pintarMiTurno();
+</script>
+
+</body>
+</html>
